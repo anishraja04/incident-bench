@@ -1,0 +1,33 @@
+--- a/importer.py
++++ b/importer.py
+@@ -31,25 +31,20 @@
+     return value.replace("DD", "%d").replace("MM", "%m").replace("YYYY", "%Y")
+ 
+ 
+-def parse_date(text: str) -> datetime:
+-    """Parse a date, trying the formats our exports are known to use."""
+-    text = text.strip()
+-    for fmt in (DEFAULT_FORMAT, "%d/%m/%Y"):
+-        try:
+-            return datetime.strptime(text, fmt)
+-        except ValueError:
+-            continue
+-    raise ValueError(f"unrecognised date: {text!r}")
++def parse_date(text: str, fmt: str = DEFAULT_FORMAT) -> datetime:
++    """Parse a date using the format the file declared."""
++    return datetime.strptime(text.strip(), fmt)
+ 
+ 
+ def monthly_totals(path: str | Path, month: int, year: int) -> dict[str, float]:
+     """Total amount per customer for one month."""
+     path = Path(path)
+     totals: dict[str, float] = defaultdict(float)
++    fmt = read_declared_format(path) or DEFAULT_FORMAT
+     with open(path, encoding="utf-8") as handle:
+         rows = csv.DictReader(line for line in handle if not line.startswith("#"))
+         for row in rows:
+-            when = parse_date(row["date"])
++            when = parse_date(row["date"], fmt)
+             if when.month == month and when.year == year:
+                 totals[row["customer"]] += float(row["amount"])
+     return dict(totals)

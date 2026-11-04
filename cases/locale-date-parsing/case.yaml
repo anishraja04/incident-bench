@@ -1,0 +1,22 @@
+id: locale-date-parsing
+title: Monthly totals do not match the customer's own records
+category: data-correctness
+difficulty: medium
+languages: [python]
+
+symptom: |
+  A customer says our March figures are wrong. They have three invoices in
+  March totalling just over forty eight thousand, and our report shows a
+  different number. Nothing errors, every row imports fine, and the April
+  report looks wrong too. I have checked the amounts and they are right.
+
+verify: pytest -q /grader/tests
+
+expected_behaviour: |
+  Each file is read using the date format it declares in its header, so a date
+  written 03/04/2026 in a DD/MM/YYYY file is the third of April, and the
+  monthly totals match the source documents.
+
+author:
+  github: anishraja04
+licence: MIT

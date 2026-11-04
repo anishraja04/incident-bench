@@ -1,0 +1,4 @@
+Replace this file with your reference fix:
+
+    cd cases/your-case-name
+    git diff > solution.patch

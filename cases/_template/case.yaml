@@ -1,0 +1,21 @@
+id: your-case-name
+title: One line, written as the symptom not the cause
+category: data-correctness
+difficulty: medium
+languages: [python]
+
+# What the agent sees. Write it the way a user would report it.
+symptom: |
+  Describe what went wrong from the outside. No file names, no library names,
+  no theory about the cause.
+
+verify: pytest -q /grader/tests
+
+# What must be true after a correct fix. Reviewers read this to judge whether
+# the hidden tests measure the right thing.
+expected_behaviour: |
+  Describe the observable behaviour.
+
+author:
+  github: your-username
+licence: MIT
