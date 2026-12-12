@@ -1,6 +1,7 @@
 # incident-bench
 
-A community benchmark of **reproducible bug-fix incidents** for evaluating AI coding agents.
+A community benchmark of **reproducible bug-fix incidents** for evaluating long-horizon and
+frontier AI coding agents.
 
 Every case is one real bug, frozen in a container, with a test that fails before the fix and
 passes after it. An agent is given the broken repository and the symptom a user reported. It is
